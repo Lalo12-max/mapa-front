@@ -23,36 +23,62 @@
   gap: 10px;
 }
 
-.btn-primary {
+/* Estilos para PrimeNG Cards */
+.map-card,
+.packages-card {
+  margin-bottom: 20px;
+}
+
+.map-card ::ng-deep .p-card-header {
+  background-color: #f8f9fa;
+  border-bottom: 1px solid #dee2e6;
+}
+
+.packages-card ::ng-deep .p-card-header {
+  background-color: #f8f9fa;
+  border-bottom: 1px solid #dee2e6;
+}
+
+/* Estilos para PrimeNG Dialog */
+.add-package-dialog ::ng-deep .p-dialog {
+  width: 90%;
+  max-width: 500px;
+}
+
+.add-package-dialog ::ng-deep .p-dialog-header {
   background-color: #007bff;
   color: white;
-  border: none;
-  padding: 10px 20px;
-  border-radius: 5px;
-  cursor: pointer;
-  font-size: 16px;
-  transition: background-color 0.3s;
 }
 
-.btn-primary:hover {
-  background-color: #0056b3;
-}
-
-.btn-secondary {
-  background-color: #6c757d;
+.add-package-dialog ::ng-deep .p-dialog-header .p-dialog-title {
   color: white;
-  border: none;
-  padding: 10px 20px;
-  border-radius: 5px;
-  cursor: pointer;
-  font-size: 16px;
-  transition: background-color 0.3s;
 }
 
-.btn-secondary:hover {
+.add-package-dialog ::ng-deep .p-dialog-header .p-dialog-header-icon {
+  color: white;
+}
+
+.add-package-dialog ::ng-deep .p-dialog-header .p-dialog-header-icon:hover {
+  background-color: rgba(255, 255, 255, 0.1);
+}
+
+/* Estilos para botones PrimeNG */
+::ng-deep .p-button {
+  margin-right: 0.5rem;
+}
+
+::ng-deep .p-button.p-button-secondary {
+  background-color: #6c757d;
+  border-color: #6c757d;
+}
+
+::ng-deep .p-button.p-button-secondary:hover {
   background-color: #545b62;
+  border-color: #4e555b;
 }
 
+/* Remover estilos de botones antiguos ya que ahora usamos PrimeNG */
+/* .btn-primary, .btn-secondary, .modal, etc. ya no son necesarios */
 .packages-section {
   margin-top: 30px;
 }

@@ -6,13 +6,33 @@ import { PackageService } from '../../services/package.service';
 import { AuthService } from '../../services/auth.service';
 import { SocketService } from '../../services/socket.service';
 
+// PrimeNG imports
+import { ButtonModule } from 'primeng/button';
+import { CardModule } from 'primeng/card';
+import { PanelModule } from 'primeng/panel';
+import { BadgeModule } from 'primeng/badge';
+import { TagModule } from 'primeng/tag';
+import { DividerModule } from 'primeng/divider';
+import { TooltipModule } from 'primeng/tooltip';
+
 // Declarar Leaflet para TypeScript
 declare let L: any;
 
 @Component({
   selector: 'app-delivery-view',
   standalone: true,
-  imports: [CommonModule, FormsModule],
+  imports: [
+    CommonModule, 
+    FormsModule,
+    // PrimeNG modules
+    ButtonModule,
+    CardModule,
+    PanelModule,
+    BadgeModule,
+    TagModule,
+    DividerModule,
+    TooltipModule
+  ],
   templateUrl: './delivery-view.component.html',
   styleUrls: ['./delivery-view.component.css']
 })
@@ -445,6 +465,30 @@ export class DeliveryViewComponent implements OnInit, AfterViewInit, OnDestroy {
       case 'returned': return 'Regresado';
       case 'cancelled': return 'Cancelado';
       default: return status;
+    }
+  }
+
+  public getStatusSeverity(status: string): 'success' | 'info' | 'warning' | 'danger' {
+    switch (status) {
+      case 'delivered': return 'success';
+      case 'in_transit': return 'info';
+      case 'assigned': return 'warning';
+      case 'pending': return 'warning';
+      case 'returned': return 'danger';
+      case 'cancelled': return 'danger';
+      default: return 'info';
+    }
+  }
+
+  public getStatusIcon(status: string): string {
+    switch (status) {
+      case 'pending': return 'pi pi-clock';
+      case 'assigned': return 'pi pi-user';
+      case 'in_transit': return 'pi pi-truck';
+      case 'delivered': return 'pi pi-check-circle';
+      case 'returned': return 'pi pi-undo';
+      case 'cancelled': return 'pi pi-times-circle';
+      default: return 'pi pi-info-circle';
     }
   }
 }

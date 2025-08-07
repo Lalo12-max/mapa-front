@@ -1,87 +1,124 @@
 <div class="login-container">
-  <div class="login-card">
-    <div class="login-header">
-      <h2>🚚 Sistema de Entregas</h2>
-      <p>Inicia sesión para continuar</p>
-    </div>
+  <p-card styleClass="login-card">
+    <ng-template pTemplate="header">
+      <div class="login-header">
+        <h2>🚚 Sistema de Entregas</h2>
+        <p>Inicia sesión para continuar</p>
+      </div>
+    </ng-template>
 
     <form (ngSubmit)="onSubmit()" class="login-form">
       <div class="form-group">
         <label for="email">Email:</label>
         <input 
+          pInputText
           type="email" 
           id="email" 
           [(ngModel)]="email" 
           name="email"
           placeholder="Ingresa tu email"
+          class="w-full"
           required>
       </div>
 
       <div class="form-group">
         <label for="password">Contraseña:</label>
-        <input 
-          type="password" 
-          id="password" 
+        <p-password 
           [(ngModel)]="password" 
           name="password"
           placeholder="Ingresa tu contraseña"
+          [feedback]="false"
+          [toggleMask]="true"
+          styleClass="w-full"
+          inputStyleClass="w-full"
           required>
+        </p-password>
       </div>
 
-      <div class="error-message" *ngIf="errorMessage">
-        {{ errorMessage }}
-      </div>
+      <p-message 
+        *ngIf="errorMessage" 
+        severity="error" 
+        [text]="errorMessage"
+        styleClass="w-full mb-3">
+      </p-message>
 
-      <button 
+      <p-button 
         type="submit" 
-        class="login-btn"
+        label="Iniciar Sesión"
+        icon="pi pi-sign-in"
+        [loading]="isLoading"
+        loadingIcon="pi pi-spinner pi-spin"
+        styleClass="w-full login-btn"
         [disabled]="isLoading">
-        <span *ngIf="isLoading">Iniciando sesión...</span>
-        <span *ngIf="!isLoading">Iniciar Sesión</span>
-      </button>
+      </p-button>
     </form>
+
+    <p-divider align="center">
+      <span class="text-sm text-color-secondary">Credenciales de Prueba</span>
+    </p-divider>
 
     <!-- Credenciales de prueba -->
     <div class="test-credentials">
-      <h4>🧪 Credenciales de Prueba:</h4>
-      
       <div class="credentials-section">
         <h5>👨‍💼 Administrador:</h5>
-        <button 
-          type="button" 
-          class="test-btn admin-btn"
-          (click)="fillTestCredentials('admin')">
-          admin&#64;delivery.com / admin123
-        </button>
+        <p-button 
+          label="admin@delivery.com / admin123"
+          icon="pi pi-user"
+          severity="danger"
+          [outlined]="true"
+          size="small"
+          styleClass="w-full mb-2"
+          pTooltip="Hacer clic para llenar credenciales de admin"
+          (onClick)="fillTestCredentials('admin')">
+        </p-button>
       </div>
 
       <div class="credentials-section">
         <h5>🚗 Repartidores:</h5>
-        <button 
-          type="button" 
-          class="test-btn delivery-btn"
-          (click)="fillTestCredentials('delivery', 0)">
-          Juan: juan&#64;delivery.com / juan123
-        </button>
-        <button 
-          type="button" 
-          class="test-btn delivery-btn"
-          (click)="fillTestCredentials('delivery', 1)">
-          María: maria&#64;delivery.com / maria123
-        </button>
-        <button 
-          type="button" 
-          class="test-btn delivery-btn"
-          (click)="fillTestCredentials('delivery', 2)">
-          Carlos: carlos&#64;delivery.com / carlos123
-        </button>
-        <button 
-          type="button" 
-          class="test-btn delivery-btn"
-          (click)="fillTestCredentials('delivery', 3)">
-          Ana: ana&#64;delivery.com / ana123
-        </button>
+        <p-button 
+          label="Juan: juan@delivery.com / juan123"
+          icon="pi pi-car"
+          severity="success"
+          [outlined]="true"
+          size="small"
+          styleClass="w-full mb-2"
+          pTooltip="Hacer clic para llenar credenciales de Juan"
+          (onClick)="fillTestCredentials('delivery', 0)">
+        </p-button>
+        
+        <p-button 
+          label="María: maria@delivery.com / maria123"
+          icon="pi pi-car"
+          severity="success"
+          [outlined]="true"
+          size="small"
+          styleClass="w-full mb-2"
+          pTooltip="Hacer clic para llenar credenciales de María"
+          (onClick)="fillTestCredentials('delivery', 1)">
+        </p-button>
+        
+        <p-button 
+          label="Carlos: carlos@delivery.com / carlos123"
+          icon="pi pi-car"
+          severity="success"
+          [outlined]="true"
+          size="small"
+          styleClass="w-full mb-2"
+          pTooltip="Hacer clic para llenar credenciales de Carlos"
+          (onClick)="fillTestCredentials('delivery', 2)">
+        </p-button>
+        
+        <p-button 
+          label="Ana: ana@delivery.com / ana123"
+          icon="pi pi-car"
+          severity="success"
+          [outlined]="true"
+          size="small"
+          styleClass="w-full mb-2"
+          pTooltip="Hacer clic para llenar credenciales de Ana"
+          (onClick)="fillTestCredentials('delivery', 3)">
+        </p-button>
       </div>
     </div>
-  </div>
+  </p-card>
 </div>

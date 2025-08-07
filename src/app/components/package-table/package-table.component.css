@@ -1,5 +1,131 @@
 .table-container {
-  overflow-x: auto;
+  padding: 20px;
+  background-color: #f8f9fa;
+  border-radius: 8px;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.table-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.table-header h3 {
+  margin: 0;
+  color: #333;
+  font-weight: 600;
+}
+
+.action-buttons {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+.empty-state {
+  padding: 40px;
+  text-align: center;
+  color: #666;
+}
+
+.empty-state p {
+  margin-top: 15px;
+  font-size: 16px;
+  font-style: italic;
+}
+
+.loading-state {
+  padding: 40px;
+  text-align: center;
+  color: #666;
+}
+
+.loading-state p {
+  margin-top: 15px;
+  font-size: 16px;
+}
+
+.text-center {
+  text-align: center;
+}
+
+/* Estilos personalizados para PrimeNG Table */
+:host ::ng-deep .p-datatable {
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+:host ::ng-deep .p-datatable .p-datatable-header {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  border: none;
+  padding: 15px;
+}
+
+:host ::ng-deep .p-datatable .p-datatable-thead > tr > th {
+  background-color: #f8f9fa;
+  border: 1px solid #dee2e6;
+  font-weight: 600;
+  color: #495057;
+  padding: 12px;
+}
+
+:host ::ng-deep .p-datatable .p-datatable-tbody > tr > td {
+  padding: 12px;
+  border: 1px solid #dee2e6;
+}
+
+:host ::ng-deep .p-datatable .p-datatable-tbody > tr:hover {
+  background-color: #f8f9fa;
+}
+
+:host ::ng-deep .p-datatable .p-paginator {
+  background-color: #fff;
+  border: 1px solid #dee2e6;
+  border-top: none;
+}
+
+/* Estilos para dropdown */
+:host ::ng-deep .p-dropdown {
+  border: 1px solid #ced4da;
+}
+
+:host ::ng-deep .p-dropdown:not(.p-disabled):hover {
+  border-color: #86b7fe;
+}
+
+/* Estilos para botones */
+:host ::ng-deep .p-button.p-button-outlined {
+  border: 1px solid;
+}
+
+:host ::ng-deep .p-button.p-button-danger.p-button-outlined {
+  border-color: #dc3545;
+  color: #dc3545;
+}
+
+:host ::ng-deep .p-button.p-button-danger.p-button-outlined:hover {
+  background-color: #dc3545;
+  color: white;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .table-container {
+    padding: 10px;
+  }
+  
+  .action-buttons {
+    flex-direction: column;
+    gap: 5px;
+  }
+  
+  :host ::ng-deep .p-datatable .p-datatable-tbody > tr > td {
+    padding: 8px;
+    font-size: 14px;
+  }
 }
 
 .packages-table {

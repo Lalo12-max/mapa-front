@@ -2,43 +2,146 @@
   padding: 20px;
   max-width: 1200px;
   margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
 }
 
-.delivery-header {
+/* Estilos para PrimeNG Cards */
+.delivery-header-card ::ng-deep .p-card-header {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  font-weight: bold;
+}
+
+.delivery-header-content {
   display: flex;
   justify-content: space-between;
   align-items: flex-start;
-  background: #f8f9fa;
-  padding: 20px;
-  border-radius: 8px;
-  margin-bottom: 20px;
-  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+  gap: 20px;
 }
 
-.delivery-info h2 {
-  margin: 0 0 15px 0;
-  color: #333;
+.delivery-info {
+  flex: 1;
 }
 
 .delivery-details p {
-  margin: 5px 0;
+  margin: 10px 0;
   font-size: 14px;
-}
-
-.status-available {
-  color: #28a745;
-  font-weight: bold;
-}
-
-.status-busy {
-  color: #dc3545;
-  font-weight: bold;
+  display: flex;
+  align-items: center;
+  gap: 10px;
 }
 
 .delivery-controls {
   display: flex;
   flex-direction: column;
   gap: 10px;
+  min-width: 200px;
+}
+
+/* Mapa */
+.map-card ::ng-deep .p-card-header {
+  background-color: #f8f9fa;
+  border-bottom: 1px solid #dee2e6;
+}
+
+#delivery-map {
+  height: 400px;
+  width: 100%;
+  border-radius: 8px;
+}
+
+/* Paquetes */
+.packages-card ::ng-deep .p-card-header {
+  background-color: #f8f9fa;
+  border-bottom: 1px solid #dee2e6;
+}
+
+.packages-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+  gap: 20px;
+}
+
+.package-item-card {
+  border-left: 4px solid #007bff;
+}
+
+.package-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 0;
+}
+
+.package-header h4 {
+  margin: 0;
+  color: #333;
+}
+
+.package-info p {
+  margin: 8px 0;
+  font-size: 14px;
+  color: #666;
+}
+
+.package-actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.package-actions ::ng-deep .p-button {
+  flex: 1;
+  min-width: 100px;
+}
+
+.no-packages {
+  text-align: center;
+  padding: 40px;
+  color: #666;
+  background: #f8f9fa;
+  border-radius: 8px;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .delivery-header-content {
+    flex-direction: column;
+    gap: 20px;
+  }
+  
+  .delivery-controls {
+    flex-direction: row;
+    flex-wrap: wrap;
+    min-width: auto;
+  }
+  
+  .packages-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .package-actions {
+    flex-direction: column;
+  }
+  
+  .package-actions ::ng-deep .p-button {
+    min-width: auto;
+  }
+}
+
+/* Estilos adicionales para mejorar la apariencia */
+::ng-deep .p-card {
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+::ng-deep .p-button {
+  transition: all 0.3s ease;
+}
+
+::ng-deep .p-tag {
+  font-weight: bold;
 }
 
 .delivery-controls button {

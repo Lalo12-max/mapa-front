@@ -2,6 +2,7 @@
   <div class="form-group">
     <label for="destinatario">Destinatario *</label>
     <input 
+      pInputText
       type="text" 
       id="destinatario" 
       [(ngModel)]="packageData.destinatario" 
@@ -13,6 +14,7 @@
   <div class="form-group">
     <label for="direccion">Dirección *</label>
     <textarea 
+      pInputTextarea
       id="direccion" 
       [(ngModel)]="packageData.direccion" 
       name="direccion"
@@ -23,25 +25,28 @@
 
   <div class="form-group">
     <label for="delivery">Repartidor *</label>
-    <select 
+    <p-dropdown 
       id="delivery" 
       [(ngModel)]="packageData.delivery_person_id" 
       name="delivery_person_id"
+      [options]="deliveryOptions"
+      placeholder="Seleccionar repartidor"
+      [style]="{'width': '100%'}"
       required>
-      <option value="">Seleccionar repartidor</option>
-      <option *ngFor="let delivery of deliveries" [value]="delivery.id">
-        {{delivery.name}} - {{delivery.status}}
-      </option>
-    </select>
+    </p-dropdown>
   </div>
 
   <div class="form-actions">
-    <button type="button" class="btn-secondary" (click)="onCancel()" [disabled]="loading">
-      Cancelar
-    </button>
-    <button type="submit" class="btn-primary" [disabled]="loading">
-      <span *ngIf="loading">Guardando...</span>
-      <span *ngIf="!loading">Agregar Paquete</span>
-    </button>
+    <p-button 
+      label="Cancelar" 
+      severity="secondary" 
+      (onClick)="onCancel()" 
+      [disabled]="loading">
+    </p-button>
+    <p-button 
+      label="Agregar Paquete" 
+      [loading]="loading" 
+      (onClick)="onSubmit()">
+    </p-button>
   </div>
 </form>

@@ -9,6 +9,11 @@ import { AddPackageFormComponent } from '../add-package-form/add-package-form.co
 import { DeliveryStatusGridComponent } from '../delivery-status-grid/delivery-status-grid.component';
 import { AssignPackageModalComponent } from '../assign-package-modal/assign-package-modal.component';
 
+// PrimeNG imports
+import { ButtonModule } from 'primeng/button';
+import { CardModule } from 'primeng/card';
+import { DialogModule } from 'primeng/dialog';
+
 @Component({
   selector: 'app-admin',
   standalone: true,
@@ -18,7 +23,11 @@ import { AssignPackageModalComponent } from '../assign-package-modal/assign-pack
     PackageTableComponent, 
     AddPackageFormComponent,
     DeliveryStatusGridComponent,
-    AssignPackageModalComponent
+    AssignPackageModalComponent,
+    // PrimeNG modules
+    ButtonModule,
+    CardModule,
+    DialogModule
   ],
   templateUrl: './admin.component.html',
   styleUrls: ['./admin.component.css']
