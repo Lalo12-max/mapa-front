@@ -1,12 +1,10 @@
 .package-form {
   padding: 20px;
-  /* Permitir que elementos se extiendan fuera del contenedor */
   overflow: visible;
 }
 
 .form-group {
   margin-bottom: 20px;
-  /* Asegurar que el dropdown tenga espacio para expandirse */
   position: relative;
   z-index: 1;
 }
@@ -27,14 +25,12 @@
   border-top: 1px solid #e0e0e0;
 }
 
-/* Estilos para componentes PrimeNG */
 .form-group .p-inputtext,
 .form-group .p-inputtextarea,
 .form-group .p-dropdown {
   width: 100%;
 }
 
-/* FIX: Asegurar que el dropdown aparezca por encima del modal y se extienda completamente */
 ::ng-deep .p-dropdown-panel {
   z-index: 9999 !important;
   position: fixed !important;
@@ -46,7 +42,6 @@
   overflow: visible !important;
 }
 
-/* Asegurar que el modal permita overflow */
 ::ng-deep .p-dialog-content {
   overflow: visible !important;
 }

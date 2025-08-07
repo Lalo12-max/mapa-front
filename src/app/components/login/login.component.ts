@@ -5,7 +5,6 @@ import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
 import { AuthService } from '../../services/auth.service';
 
-// PrimeNG imports
 import { CardModule } from 'primeng/card';
 import { InputTextModule } from 'primeng/inputtext';
 import { PasswordModule } from 'primeng/password';
@@ -21,7 +20,6 @@ import { ProgressSpinnerModule } from 'primeng/progressspinner';
   imports: [
     CommonModule, 
     FormsModule,
-    // PrimeNG modules
     CardModule,
     InputTextModule,
     PasswordModule,
@@ -58,7 +56,6 @@ export class LoginComponent {
       next: (response) => {
         console.log('Login exitoso:', response);
         
-        // Redirigir según el rol del usuario
         if (response.user.role === 'admin') {
           this.router.navigate(['/admin']);
         } else {
@@ -75,7 +72,6 @@ export class LoginComponent {
     });
   }
 
-  // Método para llenar credenciales de prueba
   fillTestCredentials(role: 'admin' | 'delivery', userIndex?: number): void {
     if (role === 'admin') {
       this.email = 'admin@delivery.com';

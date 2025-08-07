@@ -13,23 +13,20 @@ export class MapComponent implements OnInit, AfterViewInit, OnDestroy {
   private map: any;
   private deliveryPersons: any[] = [];
   private packages: any[] = [];
-  private deliveryMarkers: Map<number, any> = new Map(); // Para trackear marcadores de deliveries
+  private deliveryMarkers: Map<number, any> = new Map(); 
   
-  // Coordenadas exactas de la Universidad Tecnológica de Querétaro (UTEQ)
   private readonly UTEQ_LAT = 20.65636;
   private readonly UTEQ_LNG = -100.40507;
 
   constructor(
     @Inject(PLATFORM_ID) private platformId: Object,
     private packageService: PackageService,
-    private socketService: SocketService // Agregar SocketService
+    private socketService: SocketService 
   ) { }
 
   ngOnInit(): void {
-    // Conectar como admin para recibir ubicaciones
     this.socketService.joinAsAdmin();
     
-    // Escuchar actualizaciones de ubicación en tiempo real
     this.socketService.onLocationUpdate().subscribe((locationData) => {
       console.log('📍 Nueva ubicación recibida en mapa:', locationData);
       this.updateDeliveryMarkerRealTime(locationData);
@@ -49,12 +46,10 @@ export class MapComponent implements OnInit, AfterViewInit, OnDestroy {
     
     const { deliveryId, latitude, longitude, timestamp } = locationData;
     
-    // Si ya existe un marcador para este delivery, actualizarlo
     if (this.deliveryMarkers.has(deliveryId)) {
       const marker = this.deliveryMarkers.get(deliveryId);
       marker.setLatLng([latitude, longitude]);
       
-      // Actualizar popup con nueva información
       marker.setPopupContent(`
         <div style="text-align: center;">
           <h4>🚗 Repartidor #${deliveryId}</h4>
@@ -64,7 +59,6 @@ export class MapComponent implements OnInit, AfterViewInit, OnDestroy {
         </div>
       `);
     } else {
-      // Crear nuevo marcador para este delivery
       this.createRealtimeDeliveryMarker(deliveryId, latitude, longitude, timestamp);
     }
   }
@@ -94,7 +88,6 @@ export class MapComponent implements OnInit, AfterViewInit, OnDestroy {
   }
 
   private loadData(): void {
-    // Cargar repartidores
     this.packageService.getDeliveries().subscribe({
       next: (deliveries) => {
         this.deliveryPersons = deliveries;
@@ -108,7 +101,6 @@ export class MapComponent implements OnInit, AfterViewInit, OnDestroy {
       }
     });
 
-    // Cargar paquetes
     this.packageService.getPackages().subscribe({
       next: (packages) => {
         this.packages = packages;
@@ -124,10 +116,8 @@ export class MapComponent implements OnInit, AfterViewInit, OnDestroy {
   }
 
   private async initMap(): Promise<void> {
-    // Importar Leaflet dinámicamente solo en el navegador
     const L = await import('leaflet');
     
-    // Configurar los iconos por defecto de Leaflet
     const iconRetinaUrl = 'assets/marker-icon-2x.png';
     const iconUrl = 'assets/marker-icon.png';
     const shadowUrl = 'assets/marker-shadow.png';
@@ -143,15 +133,12 @@ export class MapComponent implements OnInit, AfterViewInit, OnDestroy {
     });
     L.Marker.prototype.options.icon = iconDefault;
 
-    // Inicializar el mapa centrado en las coordenadas exactas de la UTEQ
-    this.map = L.map('map').setView([this.UTEQ_LAT, this.UTEQ_LNG], 15); // Aumenté el zoom a 15 para mejor detalle
+    this.map = L.map('map').setView([this.UTEQ_LAT, this.UTEQ_LNG], 15); 
 
-    // Agregar capa de tiles (OpenStreetMap)
     L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
       attribution: '© OpenStreetMap contributors'
     }).addTo(this.map);
 
-    // Agregar marcador exacto de la Universidad Tecnológica de Querétaro
     L.marker([this.UTEQ_LAT, this.UTEQ_LNG])
       .addTo(this.map)
       .bindPopup(`
@@ -164,7 +151,6 @@ export class MapComponent implements OnInit, AfterViewInit, OnDestroy {
       `)
       .openPopup();
 
-    // Agregar repartidores y paquetes si ya están cargados
     if (this.deliveryPersons.length > 0) {
       this.addDeliveryPersonsToMap();
     }
@@ -178,21 +164,17 @@ export class MapComponent implements OnInit, AfterViewInit, OnDestroy {
 
     const L = await import('leaflet');
 
-    // Crear icono personalizado para los repartidores usando coche.png
     const carIcon = L.icon({
-      iconUrl: '/coche.png', // Cambiado de 'coche.png' a '/coche.png'
+      iconUrl: '/coche.png', 
       iconSize: [40, 40],
       iconAnchor: [20, 20],
       popupAnchor: [0, -20]
     });
 
-    // Agregar cada repartidor al mapa en posiciones aleatorias cerca de la UTEQ
     this.deliveryPersons.forEach((delivery, index) => {
-      // Generar posición aleatoria cerca de la UTEQ (radio de ~3km)
-      const randomLat = this.UTEQ_LAT + (Math.random() - 0.5) * 0.03; // ±0.015 grados (~1.5km)
-      const randomLng = this.UTEQ_LNG + (Math.random() - 0.5) * 0.03; // ±0.015 grados (~1.5km)
+      const randomLat = this.UTEQ_LAT + (Math.random() - 0.5) * 0.03; 
+      const randomLng = this.UTEQ_LNG + (Math.random() - 0.5) * 0.03; 
 
-      // Crear marcador para el repartidor
       const marker = L.marker([randomLat, randomLng], { icon: carIcon })
         .addTo(this.map)
         .bindPopup(`
@@ -205,13 +187,11 @@ export class MapComponent implements OnInit, AfterViewInit, OnDestroy {
           </div>
         `);
 
-      // Agregar animación de movimiento cada 10 segundos
       setInterval(() => {
         const newLat = this.UTEQ_LAT + (Math.random() - 0.5) * 0.03;
         const newLng = this.UTEQ_LNG + (Math.random() - 0.5) * 0.03;
         marker.setLatLng([newLat, newLng]);
         
-        // Actualizar popup con nueva ubicación
         marker.setPopupContent(`
           <div style="text-align: center;">
             <h4>🚗 ${delivery.name}</h4>
@@ -221,7 +201,7 @@ export class MapComponent implements OnInit, AfterViewInit, OnDestroy {
             <p><strong>Ubicación:</strong> ${newLat.toFixed(4)}, ${newLng.toFixed(4)}</p>
           </div>
         `);
-      }, 10000 + (index * 2000)); // Diferentes intervalos para cada repartidor
+      }, 10000 + (index * 2000)); 
     });
   }
 
@@ -230,7 +210,6 @@ export class MapComponent implements OnInit, AfterViewInit, OnDestroy {
 
     const L = await import('leaflet');
 
-    // Crear icono para paquetes
     const packageIcon = L.icon({
       iconUrl: 'assets/marker-icon.png',
       iconSize: [25, 41],
@@ -240,19 +219,16 @@ export class MapComponent implements OnInit, AfterViewInit, OnDestroy {
       shadowSize: [41, 41]
     });
 
-    // Agregar cada paquete al mapa cerca de la UTEQ
     this.packages.forEach(pkg => {
-      // Generar posición aleatoria para el paquete cerca de la UTEQ
-      const randomLat = this.UTEQ_LAT + (Math.random() - 0.5) * 0.05; // Radio más amplio para paquetes
+      const randomLat = this.UTEQ_LAT + (Math.random() - 0.5) * 0.05; 
       const randomLng = this.UTEQ_LNG + (Math.random() - 0.5) * 0.05;
 
-      // Determinar color del marcador según el estado
-      let statusColor = '#007bff'; // azul por defecto
+      let statusColor = '#007bff'; 
       switch(pkg.status) {
-        case 'pending': statusColor = '#ffc107'; break; // amarillo
-        case 'in_transit': statusColor = '#17a2b8'; break; // azul claro
-        case 'delivered': statusColor = '#28a745'; break; // verde
-        case 'cancelled': statusColor = '#dc3545'; break; // rojo
+        case 'pending': statusColor = '#ffc107'; break; 
+        case 'in_transit': statusColor = '#17a2b8'; break; 
+        case 'delivered': statusColor = '#28a745'; break; 
+        case 'cancelled': statusColor = '#dc3545'; break; 
       }
 
       L.marker([randomLat, randomLng], { icon: packageIcon })
@@ -271,13 +247,11 @@ export class MapComponent implements OnInit, AfterViewInit, OnDestroy {
     });
   }
 
-  // Método público para recargar datos (puede ser llamado desde el componente padre)
   public refreshMapData(): void {
     this.loadData();
   }
   
   ngOnDestroy(): void {
-    // Limpiar marcadores
     this.deliveryMarkers.clear();
   }
 }

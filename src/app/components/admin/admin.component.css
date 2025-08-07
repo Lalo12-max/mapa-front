@@ -23,7 +23,6 @@
   gap: 10px;
 }
 
-/* Estilos para PrimeNG Cards */
 .map-card,
 .packages-card {
   margin-bottom: 20px;
@@ -39,7 +38,6 @@
   border-bottom: 1px solid #dee2e6;
 }
 
-/* Estilos para PrimeNG Dialog */
 .add-package-dialog ::ng-deep .p-dialog {
   width: 90%;
   max-width: 500px;
@@ -62,7 +60,6 @@
   background-color: rgba(255, 255, 255, 0.1);
 }
 
-/* Estilos para botones PrimeNG */
 ::ng-deep .p-button {
   margin-right: 0.5rem;
 }
@@ -77,8 +74,6 @@
   border-color: #4e555b;
 }
 
-/* Remover estilos de botones antiguos ya que ahora usamos PrimeNG */
-/* .btn-primary, .btn-secondary, .modal, etc. ya no son necesarios */
 .packages-section {
   margin-top: 30px;
 }
@@ -88,7 +83,6 @@
   margin-bottom: 15px;
 }
 
-/* Modal Styles */
 .modal {
   display: none;
   position: fixed;

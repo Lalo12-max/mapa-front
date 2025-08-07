@@ -1,5 +1,4 @@
 <div class="delivery-container">
-  <!-- Panel de Control del Repartidor con PrimeNG Card -->
   <p-card header="🚗 Panel del Repartidor" styleClass="delivery-header-card">
     <div class="delivery-header-content">
       <div class="delivery-info">
@@ -55,12 +54,10 @@
     </div>
   </p-card>
 
-  <!-- Mapa del Repartidor -->
   <p-card header="🗺️ Ubicación en Tiempo Real" styleClass="map-card">
     <div id="delivery-map"></div>
   </p-card>
 
-  <!-- Lista de Paquetes Asignados -->
   <p-card [header]="'📦 Paquetes Asignados (' + assignedPackages.length + ')'" styleClass="packages-card">
     <div *ngIf="assignedPackages.length === 0" class="no-packages">
       <p>No tienes paquetes asignados</p>

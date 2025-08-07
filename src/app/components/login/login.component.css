@@ -7,7 +7,6 @@
   padding: 20px;
 }
 
-/* Estilos para PrimeNG Card */
 .login-card {
   width: 100%;
   max-width: 450px;
@@ -52,7 +51,6 @@
   font-weight: 500;
 }
 
-/* Estilos para inputs de PrimeNG */
 ::ng-deep .p-inputtext {
   width: 100%;
   padding: 12px 16px;
@@ -75,7 +73,6 @@
   width: 100%;
 }
 
-/* Estilos para el botón principal */
 .login-btn ::ng-deep .p-button {
   background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
   border: none;
@@ -94,17 +91,14 @@
   opacity: 0.7;
 }
 
-/* Estilos para mensajes de error */
 ::ng-deep .p-message {
   margin-bottom: 1rem;
 }
 
-/* Estilos para el divider */
 ::ng-deep .p-divider .p-divider-content {
   background-color: white;
 }
 
-/* Estilos para credenciales de prueba */
 .test-credentials {
   margin-top: 10px;
 }
@@ -120,7 +114,6 @@
   font-weight: 600;
 }
 
-/* Estilos para botones de prueba */
 ::ng-deep .credentials-section .p-button {
   font-size: 12px;
   text-align: left;
@@ -132,7 +125,6 @@
   text-align: left;
 }
 
-/* Clases de utilidad */
 .w-full {
   width: 100%;
 }
@@ -153,7 +145,6 @@
   color: #6c757d;
 }
 
-/* Responsive */
 @media (max-width: 480px) {
   .login-card ::ng-deep .p-card-body {
     padding: 1.5rem 1rem;
@@ -168,7 +159,6 @@
   }
 }
 
-/* Animaciones adicionales */
 ::ng-deep .p-button {
   transition: all 0.3s ease;
 }

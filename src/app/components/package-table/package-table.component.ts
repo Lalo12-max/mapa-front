@@ -77,7 +77,6 @@ export class PackageTableComponent implements OnInit {
     });
   }
 
-  // Método corregido - ahora recibe string directamente
   onStatusChange(newStatus: string, packageId: number) {
     this.updateStatus(packageId, newStatus);
   }

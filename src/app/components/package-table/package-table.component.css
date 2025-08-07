@@ -51,7 +51,6 @@
   text-align: center;
 }
 
-/* Estilos personalizados para PrimeNG Table */
 :host ::ng-deep .p-datatable {
   border-radius: 8px;
   overflow: hidden;
@@ -87,7 +86,6 @@
   border-top: none;
 }
 
-/* Estilos para dropdown */
 :host ::ng-deep .p-dropdown {
   border: 1px solid #ced4da;
 }
@@ -96,7 +94,6 @@
   border-color: #86b7fe;
 }
 
-/* Estilos para botones */
 :host ::ng-deep .p-button.p-button-outlined {
   border: 1px solid;
 }
@@ -111,7 +108,6 @@
   color: white;
 }
 
-/* Responsive */
 @media (max-width: 768px) {
   .table-container {
     padding: 10px;
@@ -180,7 +176,6 @@
   background-color: #f8d7da;
 }
 
-/* Status badges */
 .status-pending {
   background-color: #fff3cd;
   color: #856404;

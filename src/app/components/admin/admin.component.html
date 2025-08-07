@@ -17,12 +17,10 @@
     </div>
   </div>
   
-  <!-- Mapa con ubicaciones en tiempo real -->
   <p-card header="🗺️ Mapa en Tiempo Real" styleClass="map-card">
     <app-map></app-map>
   </p-card>
   
-  <!-- NUEVO: Grid de status de deliveries -->
   <app-delivery-status-grid 
     (assignPackages)="onAssignPackages($event)">
   </app-delivery-status-grid>
@@ -31,7 +29,6 @@
     <app-package-table></app-package-table>
   </p-card>
   
-  <!-- Modal con PrimeNG Dialog -->
   <p-dialog 
     header="Agregar Nuevo Paquete"
     [(visible)]="showAddPackageModal"
@@ -46,7 +43,6 @@
     </app-add-package-form>
   </p-dialog>
   
-  <!-- NUEVO: Modal para asignar paquetes -->
   <app-assign-package-modal 
     [isVisible]="showAssignModal"
     [deliveryId]="selectedDeliveryId"

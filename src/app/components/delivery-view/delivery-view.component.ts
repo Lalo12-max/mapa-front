@@ -6,7 +6,6 @@ import { PackageService } from '../../services/package.service';
 import { AuthService } from '../../services/auth.service';
 import { SocketService } from '../../services/socket.service';
 
-// PrimeNG imports
 import { ButtonModule } from 'primeng/button';
 import { CardModule } from 'primeng/card';
 import { PanelModule } from 'primeng/panel';
@@ -15,7 +14,6 @@ import { TagModule } from 'primeng/tag';
 import { DividerModule } from 'primeng/divider';
 import { TooltipModule } from 'primeng/tooltip';
 
-// Declarar Leaflet para TypeScript
 declare let L: any;
 
 @Component({
@@ -24,7 +22,6 @@ declare let L: any;
   imports: [
     CommonModule, 
     FormsModule,
-    // PrimeNG modules
     ButtonModule,
     CardModule,
     PanelModule,
@@ -40,15 +37,13 @@ export class DeliveryViewComponent implements OnInit, AfterViewInit, OnDestroy {
   private map: any;
   private deliveryPersonId: number = 0;
   private currentMarker: any;
-  private deliveryMarker: any; // Agregar esta propiedad faltante
-  private locationInterval: any; // Agregar esta propiedad faltante
-  private currentUser: any; // Agregar esta propiedad faltante
+  private deliveryMarker: any; 
+  private locationInterval: any; 
+  private currentUser: any; 
   
-  // Coordenadas exactas de la UTEQ
   private readonly UTEQ_LAT = 20.65636;
   private readonly UTEQ_LNG = -100.40507;
   
-  // Estado del repartidor
   public deliveryPerson: any = {};
   public assignedPackages: any[] = [];
   public isAvailable: boolean = true;
@@ -63,17 +58,14 @@ export class DeliveryViewComponent implements OnInit, AfterViewInit, OnDestroy {
   ) { }
 
   ngOnInit(): void {
-    // Suscribirse a cambios de usuario
     this.authService.currentUser$.subscribe(user => {
       if (user) {
         this.deliveryPersonId = user.id;
         this.deliveryPerson = user;
         this.currentUser = user;
         
-        // Cargar el estado inicial desde el backend
         this.isAvailable = user.status === 'available';
         
-        // Unirse al room de delivery
         this.socketService.joinAsDelivery(user.id);
         
         this.loadDeliveryPersonData();
@@ -97,7 +89,6 @@ export class DeliveryViewComponent implements OnInit, AfterViewInit, OnDestroy {
       return;
     }
   
-    // ✅ Verificar permisos antes de iniciar tracking
     try {
       const permission = await navigator.permissions.query({name: 'geolocation'});
       
@@ -109,17 +100,14 @@ export class DeliveryViewComponent implements OnInit, AfterViewInit, OnDestroy {
       
       console.log('🎯 Iniciando tracking de ubicación cada 10 segundos');
       
-      // Limpiar interval anterior si existe
       if (this.locationInterval) {
         clearInterval(this.locationInterval);
       }
       
-      // Tracking continuo cada 10 segundos
       this.locationInterval = setInterval(() => {
         this.getCurrentLocation();
       }, 10000);
       
-      // Primera ubicación inmediata
       this.getCurrentLocation();
       
     } catch (error) {
@@ -139,7 +127,6 @@ export class DeliveryViewComponent implements OnInit, AfterViewInit, OnDestroy {
       this.simulateLocation();
     }, 10000);
     
-    // Primera ubicación simulada inmediata
     this.simulateLocation();
   }
 
@@ -162,22 +149,18 @@ export class DeliveryViewComponent implements OnInit, AfterViewInit, OnDestroy {
         
         console.log('📍 Enviando ubicación real:', locationData);
         
-        // Actualizar ubicación local
         this.currentLocation = {
           lat: position.coords.latitude,
           lng: position.coords.longitude
         };
         
-        // Enviar por Socket.io
         this.socketService.sendLocationUpdate(locationData);
         
-        // Actualizar marcador en mapa
         this.updateMapLocation();
       },
       (error) => {
         console.error('❌ Error obteniendo ubicación:', error);
         
-        // Manejar diferentes tipos de errores
         switch(error.code) {
           case error.PERMISSION_DENIED:
             console.warn('🚫 Permisos de geolocalización denegados por el usuario');
@@ -193,19 +176,17 @@ export class DeliveryViewComponent implements OnInit, AfterViewInit, OnDestroy {
             break;
         }
         
-        // En caso de error, usar ubicación simulada
         this.simulateLocation();
       },
       {
         enableHighAccuracy: true,
-        timeout: 15000,        // ✅ Aumentado a 15 segundos
-        maximumAge: 60000      // ✅ Aumentado a 1 minuto
+        timeout: 15000,        
+        maximumAge: 60000     
       }
     );
   }
 
   private simulateLocation(): void {
-    // Simular movimiento cerca de UTEQ para testing
     const randomLat = this.UTEQ_LAT + (Math.random() - 0.5) * 0.01;
     const randomLng = this.UTEQ_LNG + (Math.random() - 0.5) * 0.01;
     
@@ -215,7 +196,7 @@ export class DeliveryViewComponent implements OnInit, AfterViewInit, OnDestroy {
       longitude: randomLng,
       accuracy: 10,
       speed: Math.random() * 20,
-      timestamp: Date.now() // Agregar timestamp
+      timestamp: Date.now() 
     };
     
     console.log('🎲 Simulando ubicación:', locationData);
@@ -231,7 +212,6 @@ export class DeliveryViewComponent implements OnInit, AfterViewInit, OnDestroy {
 
   private updateMapLocation(): void {
     if (this.map && this.currentLocation) {
-      // Actualizar marcador del repartidor
       if (this.deliveryMarker) {
         this.deliveryMarker.setLatLng([this.currentLocation.lat, this.currentLocation.lng]);
       } else {
@@ -246,7 +226,6 @@ export class DeliveryViewComponent implements OnInit, AfterViewInit, OnDestroy {
         .bindPopup('Mi ubicación actual');
       }
       
-      // Centrar mapa en ubicación actual
       this.map.setView([this.currentLocation.lat, this.currentLocation.lng], 15);
     }
   }
@@ -263,7 +242,6 @@ export class DeliveryViewComponent implements OnInit, AfterViewInit, OnDestroy {
         const currentDelivery = deliveries.find(d => d.id === this.deliveryPersonId);
         if (currentDelivery) {
           this.deliveryPerson = currentDelivery;
-          // Cargar el estado de disponibilidad desde el backend
           this.isAvailable = currentDelivery.status === 'available';
           console.log('📋 Estado de disponibilidad cargado:', this.isAvailable ? 'Disponible' : 'Ocupado');
         }
@@ -295,10 +273,8 @@ export class DeliveryViewComponent implements OnInit, AfterViewInit, OnDestroy {
 
   private async initMap(): Promise<void> {
     try {
-      // Importar Leaflet dinámicamente
       const L = await import('leaflet');
       
-      // Configurar iconos por defecto
       delete (L.Icon.Default.prototype as any)._getIconUrl;
       L.Icon.Default.mergeOptions({
         iconRetinaUrl: 'https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.7.1/images/marker-icon-2x.png',
@@ -306,17 +282,14 @@ export class DeliveryViewComponent implements OnInit, AfterViewInit, OnDestroy {
         shadowUrl: 'https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.7.1/images/marker-shadow.png',
       });
 
-      // Crear mapa centrado en UTEQ - CORREGIR EL ID
       this.map = L.map('delivery-map').setView([this.UTEQ_LAT, this.UTEQ_LNG], 15);
 
-      // Agregar capa de mapa
       L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
         attribution: '© OpenStreetMap contributors'
       }).addTo(this.map);
 
       console.log('✅ Mapa inicializado correctamente');
       
-      // Agregar marcadores
       await this.addDeliveryPersonMarker();
       await this.addPackagesToMap();
       
@@ -330,7 +303,6 @@ export class DeliveryViewComponent implements OnInit, AfterViewInit, OnDestroy {
       try {
         const L = await import('leaflet');
         
-        // Marcador del repartidor
         this.deliveryMarker = L.marker([this.currentLocation.lat, this.currentLocation.lng], {
           icon: L.icon({
             iconUrl: '/coche.png',
@@ -359,7 +331,6 @@ export class DeliveryViewComponent implements OnInit, AfterViewInit, OnDestroy {
         
         this.assignedPackages.forEach(pkg => {
           if (pkg.recipient_address) {
-            // Por ahora usar coordenadas aleatorias cerca de UTEQ
             const lat = this.UTEQ_LAT + (Math.random() - 0.5) * 0.02;
             const lng = this.UTEQ_LNG + (Math.random() - 0.5) * 0.02;
             
@@ -382,14 +353,11 @@ export class DeliveryViewComponent implements OnInit, AfterViewInit, OnDestroy {
   public toggleAvailability(): void {
     const newStatus = this.isAvailable ? 'busy' : 'available';
     
-    // Actualizar en el backend
     this.packageService.updateDeliveryStatus(this.deliveryPersonId, newStatus).subscribe({
       next: (response) => {
-        // Solo actualizar el estado local si el backend confirma el cambio
         this.isAvailable = !this.isAvailable;
         console.log('✅ Estado cambiado exitosamente a:', this.isAvailable ? 'Disponible' : 'Ocupado');
         
-        // Actualizar el popup del marcador si existe
         if (this.deliveryMarker) {
           this.deliveryMarker.setPopupContent(`
             <b>${this.deliveryPerson.name || 'Repartidor'}</b><br>
@@ -406,7 +374,6 @@ export class DeliveryViewComponent implements OnInit, AfterViewInit, OnDestroy {
   }
 
   public moveToRandomLocation(): void {
-    // Simular movimiento para testing
     this.simulateLocation();
   }
 
@@ -414,7 +381,7 @@ export class DeliveryViewComponent implements OnInit, AfterViewInit, OnDestroy {
     this.packageService.updatePackageStatus(packageId, status).subscribe({
       next: (updatedPackage) => {
         console.log('Estado del paquete actualizado:', updatedPackage);
-        this.loadAssignedPackages(); // Recargar paquetes
+        this.loadAssignedPackages(); 
       },
       error: (error) => {
         console.error('Error actualizando estado:', error);
@@ -432,18 +399,15 @@ export class DeliveryViewComponent implements OnInit, AfterViewInit, OnDestroy {
   }
 
   ngOnDestroy(): void {
-    // Limpiar interval de ubicación
     if (this.locationInterval) {
       clearInterval(this.locationInterval);
       console.log('🛑 Tracking de ubicación detenido');
     }
     
-    // Desconectar socket
     this.socketService.disconnect();
     console.log('🔌 Socket desconectado');
   }
 
-  // Mover estos métodos DENTRO de la clase
   public getStatusClass(status: string): string {
     switch (status) {
       case 'pending': return 'status-pending';

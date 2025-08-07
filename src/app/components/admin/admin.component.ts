@@ -9,7 +9,6 @@ import { AddPackageFormComponent } from '../add-package-form/add-package-form.co
 import { DeliveryStatusGridComponent } from '../delivery-status-grid/delivery-status-grid.component';
 import { AssignPackageModalComponent } from '../assign-package-modal/assign-package-modal.component';
 
-// PrimeNG imports
 import { ButtonModule } from 'primeng/button';
 import { CardModule } from 'primeng/card';
 import { DialogModule } from 'primeng/dialog';
@@ -24,7 +23,6 @@ import { DialogModule } from 'primeng/dialog';
     AddPackageFormComponent,
     DeliveryStatusGridComponent,
     AssignPackageModalComponent,
-    // PrimeNG modules
     ButtonModule,
     CardModule,
     DialogModule
@@ -79,7 +77,6 @@ export class AdminComponent implements OnInit, OnDestroy {
     console.log(`📦 ${packageIds.length} paquetes asignados a ${this.selectedDeliveryName}`);
     this.showAssignModal = false;
     
-    // ✅ AGREGAR: También refrescar después de asignar paquetes
     if (this.packageTable) {
       this.packageTable.loadPackages();
     }
@@ -89,7 +86,6 @@ export class AdminComponent implements OnInit, OnDestroy {
     console.log('📦 Paquete agregado:', packageData);
     this.showAddPackageModal = false;
     
-    // ✅ AGREGAR: Refrescar la tabla de paquetes
     if (this.packageTable) {
       this.packageTable.loadPackages();
     }

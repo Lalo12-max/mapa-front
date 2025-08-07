@@ -33,7 +33,6 @@ export class AuthService {
   ) {
     this.isBrowser = isPlatformBrowser(platformId);
     
-    // Solo verificar localStorage si estamos en el navegador
     if (this.isBrowser) {
       const savedUser = localStorage.getItem('currentUser');
       if (savedUser) {
@@ -48,8 +47,7 @@ export class AuthService {
       password
     }).pipe(
       tap(response => {
-        if (response.user) { // Cambiar de response.success a response.user
-          // Solo guardar en localStorage si estamos en el navegador
+        if (response.user) { 
           if (this.isBrowser) {
             localStorage.setItem('currentUser', JSON.stringify(response.user));
           }

@@ -7,7 +7,6 @@
   gap: 20px;
 }
 
-/* Estilos para PrimeNG Cards */
 .delivery-header-card ::ng-deep .p-card-header {
   background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
   color: white;
@@ -40,7 +39,6 @@
   min-width: 200px;
 }
 
-/* Mapa */
 .map-card ::ng-deep .p-card-header {
   background-color: #f8f9fa;
   border-bottom: 1px solid #dee2e6;
@@ -52,7 +50,6 @@
   border-radius: 8px;
 }
 
-/* Paquetes */
 .packages-card ::ng-deep .p-card-header {
   background-color: #f8f9fa;
   border-bottom: 1px solid #dee2e6;
@@ -105,7 +102,6 @@
   border-radius: 8px;
 }
 
-/* Responsive */
 @media (max-width: 768px) {
   .delivery-header-content {
     flex-direction: column;
@@ -131,7 +127,6 @@
   }
 }
 
-/* Estilos adicionales para mejorar la apariencia */
 ::ng-deep .p-card {
   box-shadow: 0 2px 8px rgba(0,0,0,0.1);
 }
@@ -245,7 +240,6 @@
   color: #666;
 }
 
-/* Agregar estilos para los nuevos botones de estado */
 .package-actions {
   display: flex;
   gap: 8px;
@@ -318,7 +312,6 @@
   cursor: not-allowed;
 }
 
-/* Actualizar método getStatusText en el componente */
 .btn-transit {
   background-color: #17a2b8;
   color: white;
