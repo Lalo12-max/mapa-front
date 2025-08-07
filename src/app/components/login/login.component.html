@@ -1,0 +1,87 @@
+<div class="login-container">
+  <div class="login-card">
+    <div class="login-header">
+      <h2>🚚 Sistema de Entregas</h2>
+      <p>Inicia sesión para continuar</p>
+    </div>
+
+    <form (ngSubmit)="onSubmit()" class="login-form">
+      <div class="form-group">
+        <label for="email">Email:</label>
+        <input 
+          type="email" 
+          id="email" 
+          [(ngModel)]="email" 
+          name="email"
+          placeholder="Ingresa tu email"
+          required>
+      </div>
+
+      <div class="form-group">
+        <label for="password">Contraseña:</label>
+        <input 
+          type="password" 
+          id="password" 
+          [(ngModel)]="password" 
+          name="password"
+          placeholder="Ingresa tu contraseña"
+          required>
+      </div>
+
+      <div class="error-message" *ngIf="errorMessage">
+        {{ errorMessage }}
+      </div>
+
+      <button 
+        type="submit" 
+        class="login-btn"
+        [disabled]="isLoading">
+        <span *ngIf="isLoading">Iniciando sesión...</span>
+        <span *ngIf="!isLoading">Iniciar Sesión</span>
+      </button>
+    </form>
+
+    <!-- Credenciales de prueba -->
+    <div class="test-credentials">
+      <h4>🧪 Credenciales de Prueba:</h4>
+      
+      <div class="credentials-section">
+        <h5>👨‍💼 Administrador:</h5>
+        <button 
+          type="button" 
+          class="test-btn admin-btn"
+          (click)="fillTestCredentials('admin')">
+          admin&#64;delivery.com / admin123
+        </button>
+      </div>
+
+      <div class="credentials-section">
+        <h5>🚗 Repartidores:</h5>
+        <button 
+          type="button" 
+          class="test-btn delivery-btn"
+          (click)="fillTestCredentials('delivery', 0)">
+          Juan: juan&#64;delivery.com / juan123
+        </button>
+        <button 
+          type="button" 
+          class="test-btn delivery-btn"
+          (click)="fillTestCredentials('delivery', 1)">
+          María: maria&#64;delivery.com / maria123
+        </button>
+        <button 
+          type="button" 
+          class="test-btn delivery-btn"
+          (click)="fillTestCredentials('delivery', 2)">
+          Carlos: carlos&#64;delivery.com / carlos123
+        </button>
+        <button 
+          type="button" 
+          class="test-btn delivery-btn"
+          (click)="fillTestCredentials('delivery', 3)">
+          Ana: ana&#64;delivery.com / ana123
+        </button>
+      </div>
+    </div>
+  </div>
+</div>

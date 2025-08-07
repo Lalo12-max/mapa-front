@@ -1,0 +1,86 @@
+<div class="delivery-container">
+  <!-- Panel de Control del Repartidor -->
+  <div class="delivery-header">
+    <div class="delivery-info">
+      <h2>🚗 Panel del Repartidor</h2>
+      <div class="delivery-details">
+        <p><strong>Nombre:</strong> {{ deliveryPerson.name || 'Cargando...' }}</p>
+        <p><strong>Teléfono:</strong> {{ deliveryPerson.phone || 'N/A' }}</p>
+        <p><strong>Estado:</strong> 
+          <span [class]="isAvailable ? 'status-available' : 'status-busy'">
+            {{ isAvailable ? 'Disponible' : 'Ocupado' }}
+          </span>
+        </p>
+        <p><strong>Paquetes asignados:</strong> {{ assignedPackages.length }}</p>
+      </div>
+    </div>
+    
+    <div class="delivery-controls">
+      <button 
+        (click)="toggleAvailability()" 
+        [class]="isAvailable ? 'btn-busy' : 'btn-available'">
+        {{ isAvailable ? 'Marcar como Ocupado' : 'Marcar como Disponible' }}
+      </button>
+      <button (click)="moveToRandomLocation()" class="btn-move">
+        🚶 Simular Movimiento
+      </button>
+      <button (click)="refreshData()" class="btn-refresh">
+        🔄 Actualizar Datos
+      </button>
+      <button (click)="logout()" class="btn-logout">
+        🚪 Cerrar Sesión
+      </button>
+    </div>
+  </div>
+
+  <!-- Mapa del Repartidor -->
+  <div class="map-container">
+    <div id="delivery-map"></div>
+  </div>
+
+  <!-- Lista de Paquetes Asignados -->
+  <!-- Actualizar la sección de paquetes asignados -->
+  <div class="packages-section">
+    <h3>📦 Paquetes Asignados ({{assignedPackages.length}})</h3>
+    
+    <div *ngIf="assignedPackages.length === 0" class="no-packages">
+      <p>No tienes paquetes asignados</p>
+    </div>
+    
+    <div *ngFor="let package of assignedPackages" class="package-card">
+      <div class="package-header">
+        <h4>📦 Paquete #{{package.id}}</h4>
+        <span [class]="getStatusClass(package.status)">{{getStatusText(package.status)}}</span>
+      </div>
+      
+      <div class="package-info">
+        <p><strong>Destinatario:</strong> {{package.recipient_name}}</p>
+        <p><strong>Dirección:</strong> {{package.recipient_address}}</p>
+        <p><strong>Fecha:</strong> {{package.created_at | date:'short'}}</p>
+      </div>
+      
+      <div class="package-actions">
+        <button (click)="updatePackageStatus(package.id, 'in_transit')" 
+                [class.active]="package.status === 'in_transit'"
+                [disabled]="package.status === 'delivered' || package.status === 'returned'"
+                class="btn-status btn-transit">
+          🚚 En Tránsito
+        </button>
+        
+        <button (click)="updatePackageStatus(package.id, 'delivered')" 
+                [class.active]="package.status === 'delivered'"
+                [disabled]="package.status === 'returned'"
+                class="btn-status btn-delivered">
+          ✅ Entregado
+        </button>
+        
+        <button (click)="updatePackageStatus(package.id, 'returned')" 
+                [class.active]="package.status === 'returned'"
+                [disabled]="package.status === 'delivered'"
+                class="btn-status btn-returned">
+          ↩️ Regresado
+        </button>
+      </div>
+    </div>
+  </div>
+</div>

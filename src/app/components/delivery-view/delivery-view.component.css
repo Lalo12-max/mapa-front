@@ -1,0 +1,271 @@
+.delivery-container {
+  padding: 20px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.delivery-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  background: #f8f9fa;
+  padding: 20px;
+  border-radius: 8px;
+  margin-bottom: 20px;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.delivery-info h2 {
+  margin: 0 0 15px 0;
+  color: #333;
+}
+
+.delivery-details p {
+  margin: 5px 0;
+  font-size: 14px;
+}
+
+.status-available {
+  color: #28a745;
+  font-weight: bold;
+}
+
+.status-busy {
+  color: #dc3545;
+  font-weight: bold;
+}
+
+.delivery-controls {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.delivery-controls button {
+  padding: 10px 15px;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  font-weight: bold;
+  transition: background-color 0.3s;
+}
+
+.btn-available {
+  background-color: #28a745;
+  color: white;
+}
+
+.btn-busy {
+  background-color: #dc3545;
+  color: white;
+}
+
+.btn-move {
+  background-color: #17a2b8;
+  color: white;
+}
+
+.btn-refresh {
+  background-color: #6c757d;
+  color: white;
+}
+
+.delivery-controls button:hover {
+  opacity: 0.8;
+}
+
+.map-container {
+  margin-bottom: 30px;
+}
+
+#delivery-map {
+  height: 400px;
+  width: 100%;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+.packages-section h3 {
+  color: #333;
+  margin-bottom: 20px;
+}
+
+.packages-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 20px;
+}
+
+.package-card {
+  background: white;
+  border-radius: 8px;
+  padding: 20px;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+  border-left: 4px solid #007bff;
+}
+
+.package-card.status-pending {
+  border-left-color: #ffc107;
+}
+
+.package-card.status-in_transit {
+  border-left-color: #17a2b8;
+}
+
+.package-card.status-delivered {
+  border-left-color: #28a745;
+}
+
+.package-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 15px;
+}
+
+.package-header h4 {
+  margin: 0;
+  color: #333;
+}
+
+.package-status {
+  padding: 4px 8px;
+  border-radius: 4px;
+  font-size: 12px;
+  font-weight: bold;
+  text-transform: uppercase;
+}
+
+.package-details p {
+  margin: 8px 0;
+  font-size: 14px;
+  color: #666;
+}
+
+/* Agregar estilos para los nuevos botones de estado */
+.package-actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 15px;
+  flex-wrap: wrap;
+}
+
+.btn-status {
+  padding: 8px 12px;
+  border: 2px solid transparent;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 12px;
+  font-weight: bold;
+  transition: all 0.3s ease;
+  flex: 1;
+  min-width: 100px;
+}
+
+.btn-transit {
+  background-color: #e3f2fd;
+  color: #1976d2;
+  border-color: #bbdefb;
+}
+
+.btn-transit:hover:not(:disabled) {
+  background-color: #1976d2;
+  color: white;
+}
+
+.btn-transit.active {
+  background-color: #1976d2;
+  color: white;
+}
+
+.btn-delivered {
+  background-color: #e8f5e8;
+  color: #2e7d32;
+  border-color: #c8e6c9;
+}
+
+.btn-delivered:hover:not(:disabled) {
+  background-color: #2e7d32;
+  color: white;
+}
+
+.btn-delivered.active {
+  background-color: #2e7d32;
+  color: white;
+}
+
+.btn-returned {
+  background-color: #fff3e0;
+  color: #f57c00;
+  border-color: #ffcc02;
+}
+
+.btn-returned:hover:not(:disabled) {
+  background-color: #f57c00;
+  color: white;
+}
+
+.btn-returned.active {
+  background-color: #f57c00;
+  color: white;
+}
+
+.btn-status:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Actualizar método getStatusText en el componente */
+.btn-transit {
+  background-color: #17a2b8;
+  color: white;
+}
+
+.btn-delivered {
+  background-color: #28a745;
+  color: white;
+}
+
+.delivered-badge {
+  color: #28a745;
+  font-weight: bold;
+}
+
+.no-packages {
+  text-align: center;
+  padding: 40px;
+  color: #666;
+  background: #f8f9fa;
+  border-radius: 8px;
+}
+
+@media (max-width: 768px) {
+  .delivery-header {
+    flex-direction: column;
+    gap: 20px;
+  }
+  
+  .delivery-controls {
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+  
+  .packages-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.btn-logout {
+  background-color: #dc3545;
+  color: white;
+  border: none;
+  padding: 8px 16px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 14px;
+  transition: background-color 0.3s;
+}
+
+.btn-logout:hover {
+  background-color: #c82333;
+}
