@@ -13,7 +13,8 @@ export class MapComponent implements OnInit, AfterViewInit, OnDestroy {
   private map: any;
   private deliveryPersons: any[] = [];
   private packages: any[] = [];
-  private deliveryMarkers: Map<number, any> = new Map(); 
+  private deliveryMarkers: Map<number, any> = new Map();
+  private packageMarkers: Map<number, any> = new Map(); // Nuevo Map para rastrear marcadores de paquetes
   
   private readonly UTEQ_LAT = 20.65636;
   private readonly UTEQ_LNG = -100.40507;
@@ -44,9 +45,13 @@ export class MapComponent implements OnInit, AfterViewInit, OnDestroy {
   private updateDeliveryMarkerRealTime(locationData: any): void {
     if (!this.map) return;
     
+    console.log('🔄 Actualizando marcador en mapa admin:', locationData);
+    console.log('📍 Marcadores disponibles:', Array.from(this.deliveryMarkers.keys()));
+    
     const { deliveryId, latitude, longitude, timestamp } = locationData;
     
     if (this.deliveryMarkers.has(deliveryId)) {
+      console.log('✅ Marcador encontrado, actualizando posición');
       const marker = this.deliveryMarkers.get(deliveryId);
       marker.setLatLng([latitude, longitude]);
       
@@ -59,6 +64,7 @@ export class MapComponent implements OnInit, AfterViewInit, OnDestroy {
         </div>
       `);
     } else {
+      console.log('❌ Marcador no encontrado, creando nuevo');
       this.createRealtimeDeliveryMarker(deliveryId, latitude, longitude, timestamp);
     }
   }
@@ -174,7 +180,7 @@ export class MapComponent implements OnInit, AfterViewInit, OnDestroy {
     this.deliveryPersons.forEach((delivery, index) => {
       const randomLat = this.UTEQ_LAT + (Math.random() - 0.5) * 0.03; 
       const randomLng = this.UTEQ_LNG + (Math.random() - 0.5) * 0.03; 
-
+  
       const marker = L.marker([randomLat, randomLng], { icon: carIcon })
         .addTo(this.map)
         .bindPopup(`
@@ -186,22 +192,9 @@ export class MapComponent implements OnInit, AfterViewInit, OnDestroy {
             <p><strong>Ubicación:</strong> ${randomLat.toFixed(4)}, ${randomLng.toFixed(4)}</p>
           </div>
         `);
-
-      setInterval(() => {
-        const newLat = this.UTEQ_LAT + (Math.random() - 0.5) * 0.03;
-        const newLng = this.UTEQ_LNG + (Math.random() - 0.5) * 0.03;
-        marker.setLatLng([newLat, newLng]);
-        
-        marker.setPopupContent(`
-          <div style="text-align: center;">
-            <h4>🚗 ${delivery.name}</h4>
-            <p><strong>Teléfono:</strong> ${delivery.phone}</p>
-            <p><strong>Estado:</strong> <span style="color: green;">En movimiento</span></p>
-            <p><strong>Zona:</strong> Cerca de UTEQ</p>
-            <p><strong>Ubicación:</strong> ${newLat.toFixed(4)}, ${newLng.toFixed(4)}</p>
-          </div>
-        `);
-      }, 10000 + (index * 2000)); 
+  
+      // IMPORTANTE: Guardar el marcador con el ID del delivery
+      this.deliveryMarkers.set(delivery.id, marker);
     });
   }
 
@@ -209,6 +202,12 @@ export class MapComponent implements OnInit, AfterViewInit, OnDestroy {
     if (!this.map) return;
 
     const L = await import('leaflet');
+
+    // Limpiar marcadores existentes
+    this.packageMarkers.forEach(marker => {
+      this.map.removeLayer(marker);
+    });
+    this.packageMarkers.clear();
 
     const packageIcon = L.icon({
       iconUrl: 'assets/marker-icon.png',
@@ -220,9 +219,14 @@ export class MapComponent implements OnInit, AfterViewInit, OnDestroy {
     });
 
     this.packages.forEach(pkg => {
-      const randomLat = this.UTEQ_LAT + (Math.random() - 0.5) * 0.05; 
-      const randomLng = this.UTEQ_LNG + (Math.random() - 0.5) * 0.05;
-
+      // Usar el ID del paquete para calcular posición fija (NO el índice del array)
+      // Esto garantiza que cada paquete siempre tenga la misma posición
+      const offsetLat = Math.floor((pkg.id - 1) / 5) * 0.01; // Filas cada 0.01 grados
+      const offsetLng = ((pkg.id - 1) % 5) * 0.01; // Columnas cada 0.01 grados
+      
+      const fixedLat = this.UTEQ_LAT + offsetLat;
+      const fixedLng = this.UTEQ_LNG + offsetLng;
+  
       let statusColor = '#007bff'; 
       switch(pkg.status) {
         case 'pending': statusColor = '#ffc107'; break; 
@@ -230,8 +234,8 @@ export class MapComponent implements OnInit, AfterViewInit, OnDestroy {
         case 'delivered': statusColor = '#28a745'; break; 
         case 'cancelled': statusColor = '#dc3545'; break; 
       }
-
-      L.marker([randomLat, randomLng], { icon: packageIcon })
+  
+      const marker = L.marker([fixedLat, fixedLng], { icon: packageIcon })
         .addTo(this.map)
         .bindPopup(`
           <div style="text-align: center;">
@@ -244,7 +248,20 @@ export class MapComponent implements OnInit, AfterViewInit, OnDestroy {
             <p><strong>Fecha:</strong> ${new Date(pkg.created_at).toLocaleDateString()}</p>
           </div>
         `);
+      
+      // Guardar el marcador en el Map
+      this.packageMarkers.set(pkg.id, marker);
     });
+  }
+  
+  // Nuevo método para eliminar un marcador específico
+  public removePackageMarker(packageId: number): void {
+    if (this.packageMarkers.has(packageId)) {
+      const marker = this.packageMarkers.get(packageId);
+      this.map.removeLayer(marker);
+      this.packageMarkers.delete(packageId);
+      console.log(`📍 Marcador del paquete #${packageId} eliminado del mapa`);
+    }
   }
 
   public refreshMapData(): void {
@@ -253,5 +270,6 @@ export class MapComponent implements OnInit, AfterViewInit, OnDestroy {
   
   ngOnDestroy(): void {
     this.deliveryMarkers.clear();
+    this.packageMarkers.clear(); // Limpiar también los marcadores de paquetes
   }
 }
